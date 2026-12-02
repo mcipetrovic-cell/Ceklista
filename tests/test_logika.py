@@ -424,3 +424,16 @@ def test_list_23_prati_pravni_posao():
             assert stavka(c, k)["primenljivost"] == "ne", (posao, k)
     L.postavi_posao(c, "")
     assert stavka(c, "susvojina_pola")["primenljivost"] == "nepoznato"  # посао није одређен: за проверу
+
+
+def test_poklon_bez_detaljnih_pitanja_o_supruzniku_sticaoca():
+    """Одлука јавног бележника од 02.12.2026 (одговор на питање уз 1.7): „ДА за поклон уклонити детаљна питања Саве о
+    супружнику стицаоца.“ Питања Саве „Супружник ће доћи да да изјаву да је реч о посебној имовини купца“ и „Оба
+    супружника су купци у уговору“ (у Сави: продаја и поклон) у Чек-листи важе само за продају."""
+    c = L.nov_list()
+    for posao, ocekivano in (("продаја", "da"), ("поклон", "ne"), ("доживотно издржавање", "ne")):
+        L.postavi_posao(c, posao)
+        for k in ("supruznik_izjava", "oba_supruznika"):
+            assert stavka(c, k)["primenljivost"] == ocekivano, (posao, k)
+    L.postavi_posao(c, "поклон")
+    assert stavka(c, "nasledio")["primenljivost"] == "da"  # питања о страни која располаже остају

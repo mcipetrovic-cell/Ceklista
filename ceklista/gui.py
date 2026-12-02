@@ -642,9 +642,9 @@ class Aplikacija:
                    ("kupac_nije_u_braku", "да"): f"{Sc} није у браку",
                    ("oba_supruznika", "да"): f"{Sc} и његов супружник стичу заједно",
                    ("susvojina_pola", "да"): "Стичу сусвојину са уделима од по 1/2"}
-        # „оба супружника стичу“ (Сава: продаја и поклон) — на листу само уз продају (супружник стицаоца)
+        # ставке о супружнику стицаоца важе само за продају (налог 27.11. и одлука 02.12.2026, list23.SAMO_PRODAJA_IZ_SAVE)
         levo_k = [x for x in list23.SUPRUZNIK_RASPOLAGACA if vazi(x[0])]
-        desno_k = [x for x in list23.SUPRUZNIK_STICAOCA if vazi(x[0]) and (x[0] != "oba_supruznika" or posao in ("", "продаја"))]
+        desno_k = [x for x in list23.SUPRUZNIK_STICAOCA if vazi(x[0])]
         prvi_stan = vazi("kupac_prvi_stan")
         if levo_k or desno_k or prvi_stan:
             traka_naslov("Супружници")

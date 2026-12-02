@@ -62,8 +62,19 @@ def sada() -> str:
 
 # ---------------------------------------------------------------- питања
 
+def _po_odlukama(definicija: list) -> list:
+    """Питања Саве уз одлуке јавног бележника за Чек-листу (list23.SAMO_PRODAJA_IZ_SAVE: само продаја)."""
+    out = []
+    for o in definicija:
+        if any(q["k"] in list23.SAMO_PRODAJA_IZ_SAVE for q in o.get("pitanja", [])):
+            o = {**o, "pitanja": [{**q, "ako": list23.SAMO_PRODAJA} if q["k"] in list23.SAMO_PRODAJA_IZ_SAVE else q
+                                  for q in o["pitanja"]]}
+        out.append(o)
+    return out
+
+
 # Питања Саве (препис) и нове ставке листа 23.1 (list23.py) — заједно чине чек-листу програма
-DEFINICIJA = list(P.DEFINICIJA) + [list23.ODELJAK]
+DEFINICIJA = _po_odlukama(P.DEFINICIJA) + [list23.ODELJAK]
 
 
 def _pitanja(deo: str):
